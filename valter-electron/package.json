@@ -1,0 +1,56 @@
+{
+  "name": "valter",
+  "version": "1.0.0",
+  "description": "Program za evidenciju filmova i kljuceva za bioskop \u2014 KC Bar",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "dist": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.kcbar.valter",
+    "productName": "Valter",
+    "copyright": "KC Bar",
+    "icon": "assets/icon.ico",
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "assets/icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Valter"
+    },
+    "files": [
+      "**/*",
+      "!keygen/**",
+      "!*.md"
+    ]
+  },
+  "dependencies": {
+    "electron-store": "^8.1.0",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
+  },
+  "author": {
+    "name": "KC Bar",
+    "email": "info@kcbar.ba"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/YOUR_REPO.git"
+  }
+}
