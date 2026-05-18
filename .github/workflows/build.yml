@@ -1,0 +1,47 @@
+name: Build - Valter Electron
+
+on:
+  push:
+    branches: [ main, master ]
+  release:
+    types: [ created ]
+  workflow_dispatch:
+
+jobs:
+  build-electron:
+    name: Build Electron (Windows)
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+          cache-dependency-path: valter-electron/package.json
+
+      - name: Install dependencies
+        working-directory: valter-electron
+        run: npm install
+
+      - name: Build Windows installer
+        working-directory: valter-electron
+        env:
+          # GH_TOKEN je potreban da electron-builder moze provjeriti draft release
+          # Na obicnom push-u nece publishovati jer nema draft release
+          # Na release eventu ce automatski priložiti .exe
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npx electron-builder --win --x64
+
+      - name: Prikazi dist sadrzaj
+        working-directory: valter-electron
+        shell: cmd
+        run: dir dist\*.exe /b 2>nul || echo Nema exe!
+
+      - name: Upload Electron Installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Valter-Electron-Installer
+          path: valter-electron/dist/*.exe
+          retention-days: 30
